@@ -1,0 +1,51 @@
+
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json({ limit: "1mb" }));
+
+app.get("/", (req, res) => {
+  res.json({
+    name: "AURELIA",
+    status: "online",
+    version: "1.0.0"
+  });
+});
+
+app.get("/health", (req, res) => {
+  res.json({
+    success: true,
+    server: "AURELIA",
+    status: "healthy"
+  });
+});
+
+app.post("/chat", (req, res) => {
+  const { message } = req.body;
+
+  if (!message || typeof message !== "string") {
+    return res.status(400).json({
+      success: false,
+      error: "Pesan tidak boleh kosong."
+    });
+  }
+
+  res.json({
+    success: true,
+    character: "AURELIA",
+    message: "Pesanmu sudah diterima. Aku siap mendengarkan.",
+    received: message,
+    emotion: "HAPPY"
+  });
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`AURELIA server berjalan di port ${PORT}`);
+});
